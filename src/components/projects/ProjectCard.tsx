@@ -120,7 +120,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
               className="inline-flex items-center gap-1 text-sm transition-colors"
               style={{ color: 'var(--text-muted)' }}
             >
-              IEEE paper
+              Published paper
               <span aria-hidden>↗</span>
             </a>
           )}

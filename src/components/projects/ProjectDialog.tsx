@@ -282,7 +282,7 @@ export function ProjectDialog({ project, onClose }: Props) {
                     <a href={project.paper} target="_blank" rel="noopener noreferrer"
                       className="text-sm font-medium flex items-center gap-1.5 hover:opacity-80 transition-opacity"
                       style={{ color: 'var(--success)' }}>
-                      IEEE Paper ↗
+                      Published Paper ↗
                     </a>
                   )}
                   {project.caseStudy && (

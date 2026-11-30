@@ -24,6 +24,16 @@ const jetbrainsMono = JetBrains_Mono({
   weight: ['400', '500'],
 })
 
+const AmbientBlobs = dynamic(
+  () => import('@/components/background/AmbientBlobs').then((m) => m.AmbientBlobs),
+  { ssr: false }
+)
+
+const CommandPalette = dynamic(
+  () => import('@/components/command/CommandPalette').then((m) => m.CommandPalette),
+  { ssr: false }
+)
+
 const GlowCursor = dynamic(
   () => import('@/components/cursor/GlowCursor').then((m) => m.GlowCursor),
   { ssr: false }
@@ -72,7 +82,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             __html: `(function(){try{var t=localStorage.getItem('theme');if(t==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}})();`,
           }}
         />
+        <AmbientBlobs />
         {children}
+        <CommandPalette />
         <GlowCursor />
         <AgentMascot />
       </body>

@@ -133,6 +133,95 @@ body {
   75% { transform: scale(1.15) rotate(5deg); }
 }
 
+/* Breathing animation for sections */
+@keyframes breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.002); }
+}
+
+.section-breathe {
+  animation: breathe 4s ease-in-out infinite;
+}
+
+.section-breathe:nth-child(2) { animation-delay: 0.5s; }
+.section-breathe:nth-child(3) { animation-delay: 1s; }
+.section-breathe:nth-child(4) { animation-delay: 1.5s; }
+.section-breathe:nth-child(5) { animation-delay: 2s; }
+.section-breathe:nth-child(6) { animation-delay: 2.5s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .section-breathe { animation: none; }
+}
+
+/* Flowing border for cards */
+@property --border-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes border-flow {
+  to { --border-angle: 360deg; }
+}
+
+.flowing-border {
+  --border-angle: 0deg;
+  border: 1px solid transparent;
+  background:
+    linear-gradient(var(--bg-elevated), var(--bg-elevated)) padding-box,
+    conic-gradient(from var(--border-angle), var(--accent) 0%, var(--lavender-pink) 33%, var(--success) 66%, var(--accent) 100%) border-box;
+  animation: border-flow 8s linear infinite;
+}
+
+@supports not (background: conic-gradient(from 0deg, red, blue)) {
+  .flowing-border {
+    border: 1px solid var(--border);
+    background: var(--bg-elevated);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flowing-border { animation: none; }
+}
+
+@keyframes spin-border {
+  to { --border-angle: 360deg; }
+}
+
+/* Scroll progress bar */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--lavender-pink), var(--success));
+  z-index: 100;
+  transform-origin: left;
+}
+
+/* Wiggle for fast-scroll Mochi */
+@keyframes wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  20% { transform: rotate(-8deg); }
+  40% { transform: rotate(8deg); }
+  60% { transform: rotate(-4deg); }
+  80% { transform: rotate(4deg); }
+}
+
+.animate-wiggle {
+  animation: wiggle 0.5s ease-in-out;
+}
+
+/* Fade in for bubbles */
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.3s ease-out;
+}
+
 /* Token attribution highlight */
 .token-positive {
   background-color: rgba(46, 230, 166, var(--tw-bg-opacity, 0.2));

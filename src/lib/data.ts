@@ -1,8 +1,8 @@
 export const META = {
   name: 'Parshvi Jain',
-  title: 'Parshvi Jain | Applied AI Engineer',
+  title: 'Parshvi Jain | AI/ML Engineer & Product Builder',
   description:
-    'Applied AI engineer. IEEE-published renewable energy forecasting (2.2% MAPE). XAI Forensics live demo. Backend and ML engineer.',
+    'Product owner at OneBanc. Published AI researcher (book chapter, CRC Press). XAI Forensics live demo. Backend and ML engineer.',
   url: 'https://parshvijain.vercel.app',
   email: 'parshvijain1508@gmail.com',
   linkedin: 'https://linkedin.com/in/jainparshvi',
@@ -12,6 +12,19 @@ export const META = {
 }
 
 export const EXPERIENCE = [
+  {
+    company: 'OneBanc',
+    role: 'Product Owner',
+    period: 'Sep 2026 - Present',
+    location: 'Gurugram, India',
+    current: true,
+    bullets: [
+      'Own Forward Proxy: built CSV-based configuration system for partner API integrations.',
+      'Automated marketing email workflow end-to-end: campaign scheduling and pipeline ownership.',
+      'Improved design team efficiency 40% through automation of the QC process.',
+    ],
+    stack: ['Product Management', 'API Integrations', 'Process Automation'],
+  },
   {
     company: 'Trurism',
     role: 'Backend Developer Intern',
@@ -59,7 +72,7 @@ export const EDUCATION = [
     location: 'Ghaziabad, India',
     prestige: false,
     coursework: ['Data Structures & Algorithms', 'OOP & Design Patterns', 'Database Systems', 'Computer Networks', 'Operating Systems', 'Software Engineering'],
-    highlights: ['IEEE 2025 published researcher', 'ACM-W Vice Chair & ML research wing founder'],
+    highlights: ['Published book chapter researcher (CRC Press)', 'ACM-W Vice Chair & ML research wing founder'],
   },
   {
     institution: 'Indian Institute of Technology, Madras (Online)',
@@ -107,14 +120,13 @@ export const PROJECTS: Project[] = [
     slug: 'renewable-forecasting',
     name: 'Pan-India Renewable Energy Forecasting',
     tagline:
-      'India&apos;s grid needs to know tomorrow&apos;s sun and wind together, not separately. This model does both - 2.2% error, IEEE 2025.',
-    metric: '2.2% MAPE | IEEE 2025',
+      'India&apos;s grid needs to know tomorrow&apos;s sun and wind together, not separately. This model does both - 2.2% error, Published 2026.',
+    metric: '2.2% MAPE | Published Book Chapter',
     description:
-      '4-layer LSTM (13K params) with 60-day sliding windows, dropout-based uncertainty quantification (95% prediction intervals). Jointly forecasts energy consumption and renewable generation across 40+ states. Outperforms ARIMA (4.8%), linear regression (6.1%), and exponential smoothing (5.3%). RMSE 0.15 GWh (p < 0.01). Automated ingestion of 96,360+ hourly records from AWS S3. Sub-1s CPU inference. UN SDG 7 and 13 aligned.',
+      '4-layer LSTM (13K params) with 60-day sliding windows, dropout-based uncertainty quantification (95% prediction intervals). Jointly forecasts energy consumption and renewable generation across 40+ states. Outperforms ARIMA (4.8%), linear regression (6.1%), and exponential smoothing (5.3%). RMSE 0.15 GWh (p < 0.01). Automated ingestion of 96,360+ hourly records from AWS S3. Sub-1s CPU inference. Published as book chapter in AI-Driven Innovation for Industry 4.0 to Society 5.0 (CRC Press, 2026).',
     stack: ['TensorFlow', 'LSTM', 'scikit-learn', 'AWS S3', 'Python'],
     github: 'https://github.com/parshvi1508/renewable-forecasting',
     caseStudy: '/work/renewable-forecasting',
-    badge: 'IEEE 2025',
   },
   {
     slug: 'lumen-crm',
@@ -168,8 +180,8 @@ export const PROJECTS: Project[] = [
 
 export const ACHIEVEMENTS = [
   {
-    label: 'IEEE Conference 2025',
-    detail: 'Published and presented pan-India renewable energy forecasting research (2.2% MAPE).',
+    label: 'Published Book Chapter 2026',
+    detail: 'Co-authored "Forecasting Renewable Energy and Energy Demand in India Using AI: A Roadmap for Future Research" in AI-Driven Innovation for Industry 4.0 to Society 5.0 (CRC Press, DOI: 10.1201/9781042029907-45).',
     type: 'publication',
   },
   {
@@ -246,6 +258,28 @@ export const CERTIFICATIONS = [
   'Switch Case Competition',
 ] as const
 
+export interface Publication {
+  title: string
+  authors: string
+  venue: string
+  year: number
+  doi: string
+  abstract: string
+  tags: string[]
+}
+
+export const PUBLICATIONS: Publication[] = [
+  {
+    title: 'Forecasting Renewable Energy and Energy Demand in India Using AI: A Roadmap for Future Research',
+    authors: 'Parshvi Jain, Prerna Sharma',
+    venue: 'AI-Driven Innovation for Industry 4.0 to Society 5.0, CRC Press',
+    year: 2026,
+    doi: '10.1201/9781042029907-45',
+    abstract: 'As India accelerates its transition toward sustainable energy, the need for accurate and scalable energy forecasting systems becomes increasingly critical. This paper presents a deep learning-based approach to jointly forecast national energy consumption and renewable energy generation across all Indian states and union territories using LSTM networks. The proposed model leverages 11 years of hourly data (96,360+ records), processes it through 60-day sliding windows, and applies a 4-layer LSTM architecture with dropout-based regularization, achieving a mean absolute percentage error (MAPE) of just 2.2%. The model substantially outperforms traditional baselines including ARIMA (4.8%), linear regression (6.1%), and exponential smoothing (5.3%), while maintaining sub-second CPU inference times suitable for real-time grid integration. The paper proposes a 10-year roadmap for future work, including hybrid CNN-LSTM, attention-augmented, and graph neural network architectures for state-level forecasting.',
+    tags: ['LSTM', 'Energy Forecasting', 'Deep Learning', 'India', 'Renewable Energy'],
+  },
+]
+
 export const NOW_CONTENT = {
   research: {
     label: 'Research',
@@ -255,7 +289,7 @@ export const NOW_CONTENT = {
   shipping: {
     label: 'Shipping',
     content:
-      'Building a personal XAI project: a tool that explains its own reasoning as it goes, not after the fact. Separately, the Trurism , cutting irrelevant recommendations before they reach the engine.',
+      'Product Owner at OneBanc: owning Forward Proxy config system and marketing automation pipeline. Separately, building XAI tools that explain their own reasoning as they go, not after the fact.',
   },
   reading: {
     label: 'Reading',
@@ -305,7 +339,7 @@ export const CASE_STUDIES = {
     demo: '/work/xai-forensics',
   },
   'renewable-forecasting': {
-    tagline: '2.2% MAPE on 96,360 hourly records across 40+ Indian states. Outperforms ARIMA (4.8%). IEEE 2025.',
+    tagline: '2.2% MAPE on 96,360 hourly records across 40+ Indian states. Outperforms ARIMA (4.8%). Published book chapter, CRC Press 2026.',
     problem:
       "India's renewable energy grid spans radically different climatic zones: Rajasthan desert solar, Kerala monsoon, Himalayan wind corridors. Existing forecasting models addressed only consumption or generation, not both jointly. National-level aggregation masked state-level heterogeneity where grid operators actually make decisions.",
     approach:
@@ -337,7 +371,7 @@ export const CASE_STUDIES = {
       'RMSE = 0.15 GWh (p < 0.01)',
       '40+ Indian states covered, climate-zone stratified evaluation',
       'Sub-1s CPU inference',
-      'Published at IEEE Conference 2025',
+      'Published as book chapter in AI-Driven Innovation for Industry 4.0 to Society 5.0 (CRC Press, 2026)',
     ],
     wouldDoDifferently: [
       'Add NWP (Numerical Weather Prediction) data as a leading indicator. Current model is reactive: integrating weather forecasts would make it predictive.',
@@ -346,7 +380,7 @@ export const CASE_STUDIES = {
     ],
     stack: ['Python', 'TensorFlow', 'LSTM', 'scikit-learn', 'AWS S3', 'boto3'],
     github: 'https://github.com/parshvi1508/renewable-forecasting',
-    paper: 'https://ieeexplore.ieee.org',
+    paper: 'https://doi.org/10.1201/9781042029907-45',
   },
   trurism: {
     tagline: '20-module FastAPI backend. Multi-tenant white-label. JWT/RBAC. 50+ REST endpoints. Live in production.',
@@ -391,7 +425,7 @@ export const CASE_STUDIES = {
 
 export const MASCOT_MESSAGES = [
   'Ask me anything about Parshvi',
-  'IEEE 2025: published paper inside',
+  'Published book chapter: energy forecasting',
   '2.2% MAPE on 96K records',
   'XAI Forensics: see why AI decides',
   'Click to start a conversation',
@@ -402,19 +436,22 @@ export const DEMO_PREFILL = 'The movie was a complete mess but somehow I loved i
 export const CHATBOT_SYSTEM_PROMPT = `You are the portfolio assistant for Parshvi Jain. Answer questions about Parshvi concisely and accurately based on the data below. Never make up information. Keep answers to 2-4 sentences unless the user asks for detail.
 
 ABOUT PARSHVI:
-Applied AI and ML engineer, based in Ghaziabad, India. Pursuing B.Tech CSE at ABES Engineering College (CGPA 8.48/10, 2023-2027) and BS in Data Science and Applications at IIT Madras Online (2024-2028). Open to Applied AI Engineer, Founding ML Engineer, and Forward Deployed Engineer roles globally.
+Product Owner, AI/ML engineer, and published researcher based in Ghaziabad, India. Currently Product Owner at OneBanc, Gurugram. Pursuing B.Tech CSE at ABES Engineering College (CGPA 8.48/10, 2023-2027) and BS in Data Science and Applications at IIT Madras Online (2024-2028). Open to Product, Applied AI Engineer, and Forward Deployed Engineer roles globally.
 
 Contact: parshvijain1508@gmail.com | linkedin.com/in/jainparshvi | github.com/parshvi1508
 Languages: English (professional working), Hindi (native)
 
 EXPERIENCE:
-1. Trurism (Backend Developer Intern, Oct 2025 - Jan 2026, Remote India)
+1. OneBanc (Product Owner, Sep 2026 - Present, Gurugram, India)
+   Own Forward Proxy: built CSV-based configuration system for partner API integrations. Automated marketing email workflow end-to-end: campaign scheduling and pipeline ownership. Improved design team efficiency 40% through automation of the QC process.
+
+2. Trurism (Backend Developer Intern, Oct 2025 - Jan 2026, Remote India)
    Sole backend engineer on a live travel platform. Built a 20-module FastAPI system with 50+ APIs covering payments, bookings, and AI-driven recommendations. Architected JWT/RBAC auth, Redis caching, multi-tenant white-label B2B2C architecture, Razorpay webhooks, XML.Agency live flight and hotel data, and an ML orchestration layer for travel personalization. Deployed via Azure CI/CD with Docker and Gunicorn.
 
-2. MedEvidences AI (Backend Developer Intern, Apr 2025 - Aug 2025, Remote USA)
+3. MedEvidences AI (Backend Developer Intern, Apr 2025 - Aug 2025, Remote USA)
    Migrated Flask monolith to async FastAPI for a US healthcare-AI platform. Rebuilt 30+ REST APIs with OAuth2 (Google, Microsoft) and NPI verification, cutting response times 25%. Led zero-downtime database migration from Azure to AWS RDS. Built dual-layer session and chat memory so the AI holds context across a conversation.
 
-3. NextHive (Freelance Frontend Developer, Mar 2025 - Apr 2025, Remote India)
+4. NextHive (Freelance Frontend Developer, Mar 2025 - Apr 2025, Remote India)
    Built the frontend of InstaCaption using React, TailwindCSS, and Framer Motion.
 
 PROJECTS (6 total):
@@ -422,7 +459,7 @@ PROJECTS (6 total):
    3-panel forensic XAI system: LIME token attribution (300 perturbation samples), greedy counterfactual removal, dual-model divergence across DistilBERT-SST2 and Twitter-RoBERTa. Attention weights rejected as explanations per Jain and Wallace 2019. GitHub: github.com/parshvi1508/xai-forensics
 
 2. Pan-India Renewable Energy Forecasting (Python, TensorFlow, LSTM, scikit-learn, AWS S3)
-   Published at IEEE Conference 2025. 2.2% MAPE jointly forecasting energy consumption and generation across 40+ Indian states. Outperforms ARIMA (4.8%), linear regression (6.1%), exponential smoothing (5.3%). RMSE 0.15 GWh. 96,360+ hourly records. Sub-1s CPU inference. GitHub: github.com/parshvi1508/renewable-forecasting
+   Published as book chapter in AI-Driven Innovation for Industry 4.0 to Society 5.0 (CRC Press, 2026, DOI: 10.1201/9781042029907-45). 2.2% MAPE jointly forecasting energy consumption and generation across 40+ Indian states. Outperforms ARIMA (4.8%), linear regression (6.1%), exponential smoothing (5.3%). RMSE 0.15 GWh. 96,360+ hourly records. Sub-1s CPU inference. GitHub: github.com/parshvi1508/renewable-forecasting
 
 3. Lumen: Verifiable AI CRM (FastAPI, Next.js, PostgreSQL, Docker, LLM)
    AI-native CRM for D2C brands. Two decoupled FastAPI services. Every AI output ships with the reasoning behind it. Plain-English-to-customer-segment builder with verifiable logic. Schema-validated LLM outputs, 17 test suites. Demo: lumencrm-frontend.vercel.app/dashboard
@@ -437,7 +474,7 @@ PROJECTS (6 total):
    Realtime collaborative study rooms with server-authoritative session tracking and presence awareness. Demo: studyroom-syncora.vercel.app
 
 ACHIEVEMENTS:
-- IEEE Conference 2025: Published pan-India renewable energy forecasting research (2.2% MAPE)
+- Published Book Chapter 2026: Co-authored "Forecasting Renewable Energy and Energy Demand in India Using AI" in CRC Press (DOI: 10.1201/9781042029907-45)
 - NIT Agartala 2026: First-author presentation "AI Interpretation by Women Across Generations"
 - Top 20 Worldwide: Switch Case Competition 2024, ACM-W Global
 - ACM-W Global Newsletter: First student chapter ever featured

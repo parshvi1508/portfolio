@@ -4,8 +4,9 @@ import { useState, useEffect } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 
 const PHRASES = [
+  'Product Owner at OneBanc',
   'Applied AI Engineer',
-  'IEEE-published researcher',
+  'Published AI researcher',
   'XAI systems builder',
   'shipping AI that explains itself',
 ]

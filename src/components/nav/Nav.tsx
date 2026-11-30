@@ -58,6 +58,7 @@ export function Nav() {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const [isDark, setIsDark] = useState(true)
+  const [scrollProgress, setScrollProgress] = useState(0)
 
   useEffect(() => {
     const stored = localStorage.getItem('theme')
@@ -65,7 +66,11 @@ export function Nav() {
   }, [])
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 64)
+    const onScroll = () => {
+      setScrolled(window.scrollY > 64)
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight
+      setScrollProgress(docHeight > 0 ? window.scrollY / docHeight : 0)
+    }
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
@@ -91,6 +96,11 @@ export function Nav() {
           : 'bg-transparent',
       ].join(' ')}
     >
+      <div
+        className="scroll-progress"
+        style={{ transform: `scaleX(${scrollProgress})` }}
+        aria-hidden
+      />
       <nav
         className="mx-auto max-w-content px-6 h-16 flex items-center justify-between"
         aria-label="Main navigation"
@@ -117,6 +127,13 @@ export function Nav() {
               {l.external && <span aria-hidden className="ml-1 text-muted text-xs">↗</span>}
             </a>
           ))}
+          <button
+            onClick={() => window.dispatchEvent(new CustomEvent('open-command-palette'))}
+            className="ml-1 px-2 py-1 rounded-md text-xs font-mono text-muted hover:text-primary hover:bg-elevated transition-all border border-border"
+            aria-label="Open command palette"
+          >
+            ⌘K
+          </button>
           <button
             onClick={toggleTheme}
             aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}

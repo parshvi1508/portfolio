@@ -7,19 +7,26 @@ import { Now } from '@/components/now/Now'
 import { Education } from '@/components/education/Education'
 import { Positions } from '@/components/positions/Positions'
 import { Contact } from '@/components/contact/Contact'
+import { SectionDivider } from '@/components/ui/SectionDivider'
 
 export default function HomePage() {
   return (
     <>
       <Nav />
       <main>
-        <Hero />
-        <Experience />
-        <ProjectGrid />
-        <Achievements />
-        <Now />
-        <Education />
-        <Positions />
+        <div className="section-breathe"><Hero /></div>
+        <SectionDivider />
+        <div className="section-breathe"><Experience /></div>
+        <SectionDivider />
+        <div className="section-breathe"><ProjectGrid /></div>
+        <SectionDivider />
+        <div className="section-breathe"><Achievements /></div>
+        <SectionDivider />
+        <div className="section-breathe"><Now /></div>
+        <SectionDivider />
+        <div className="section-breathe"><Education /></div>
+        <SectionDivider />
+        <div className="section-breathe"><Positions /></div>
       </main>
       <Contact />
     </>
