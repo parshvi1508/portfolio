@@ -50,6 +50,7 @@ function CloseIcon() {
 const NAV_LINKS = [
   { href: '/#experience', label: 'Experience' },
   { href: '/#work', label: 'Work' },
+  { href: '/publications', label: 'Publications' },
   { href: '/#now', label: 'Now' },
   { href: '/resume.pdf', label: 'Resume', external: true },
 ]

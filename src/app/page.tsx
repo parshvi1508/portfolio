@@ -1,5 +1,5 @@
 import { Nav } from '@/components/nav/Nav'
-import { Hero } from '@/components/hero/Hero'
+import { HeroLab } from '@/components/hero/HeroLab'
 import { Experience } from '@/components/experience/Experience'
 import { ProjectGrid } from '@/components/projects/ProjectGrid'
 import { Achievements } from '@/components/achievements/Achievements'
@@ -14,7 +14,7 @@ export default function HomePage() {
     <>
       <Nav />
       <main>
-        <div className="section-breathe"><Hero /></div>
+        <div className="section-breathe"><HeroLab /></div>
         <SectionDivider />
         <div className="section-breathe"><Experience /></div>
         <SectionDivider />
