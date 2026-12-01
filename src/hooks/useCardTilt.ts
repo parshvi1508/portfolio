@@ -8,9 +8,9 @@ interface TiltConfig {
   speed?: number
 }
 
-export function useCardTilt(config?: TiltConfig) {
+export function useCardTilt<T extends HTMLElement = HTMLDivElement>(config?: TiltConfig) {
   const { maxTilt = 6, scale = 1.02, speed = 300 } = config ?? {}
-  const ref = useRef<HTMLDivElement>(null)
+  const ref = useRef<T>(null)
   const [isTouch, setIsTouch] = useState(false)
   const [style, setStyle] = useState<CSSProperties>({
     transform: 'perspective(800px) rotateX(0deg) rotateY(0deg) scale(1)',

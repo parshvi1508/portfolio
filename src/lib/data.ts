@@ -423,6 +423,26 @@ export const CASE_STUDIES = {
   },
 } as const
 
+export interface Decision {
+  title: string
+  content: string
+  project: string
+  caseStudyUrl: string
+  tags: string[]
+}
+
+export const DECISIONS: Decision[] = [
+  { title: 'LIME over SHAP for per-request forensics', content: 'SHAP requires model internals or a large background dataset. LIME fits a local linear model using perturbations, works as a black box, returns in under 500ms on CPU.', project: 'XAI Forensics', caseStudyUrl: '/work/xai-forensics', tags: ['ml-methodology'] },
+  { title: 'Domain mismatch by design', content: 'SST2 (movie reviews) + Twitter-RoBERTa (social media). When they diverge, the input sits in a linguistic register neither covers well. That divergence is a calibrated uncertainty signal.', project: 'XAI Forensics', caseStudyUrl: '/work/xai-forensics', tags: ['ml-methodology', 'architecture'] },
+  { title: 'Attention weights rejected', content: 'Jain & Wallace (2019) showed attention and outputs are often decoupled. LIME perturbation measures what actually changes the output, not what the model internally attends to.', project: 'XAI Forensics', caseStudyUrl: '/work/xai-forensics', tags: ['ml-methodology'] },
+  { title: 'MAPE as primary metric', content: 'Grid operators care about percentage error: a 100MW miss on 1GW differs from the same on 150MW. MAPE captures this; MAE does not.', project: 'Renewable Forecasting', caseStudyUrl: '/work/renewable-forecasting', tags: ['ml-methodology'] },
+  { title: 'Joint consumption + generation forecasting', content: 'Prior work addresses only one. Joint forecasting captures coupling between demand and renewable availability, critical for net-load dispatch decisions.', project: 'Renewable Forecasting', caseStudyUrl: '/work/renewable-forecasting', tags: ['ml-methodology', 'architecture'] },
+  { title: 'LSTM over modern architectures', content: '13K params, sub-1s CPU inference, no GPU. PatchTST/Mamba score higher on benchmarks but create adoption blockers for government grid operators on constrained hardware.', project: 'Renewable Forecasting', caseStudyUrl: '/work/renewable-forecasting', tags: ['architecture', 'infrastructure'] },
+  { title: 'Row-level tenant isolation', content: 'Schema-per-tenant means per-tenant migrations and harder connection pooling. Row-level with discriminator columns is simpler, supports shared indexes, scales to hundreds.', project: 'Trurism', caseStudyUrl: '/work/trurism', tags: ['architecture', 'infrastructure'] },
+  { title: 'DI-based RBAC over middleware', content: 'Global RBAC middleware requires exceptions for public endpoints. FastAPI Depends() applies checks only where declared, makes permissions explicit in route signatures.', project: 'Trurism', caseStudyUrl: '/work/trurism', tags: ['architecture'] },
+  { title: 'HMAC validation before DB write', content: 'Validating Razorpay webhook signature before any database operation prevents replay attacks and ensures idempotency keys only commit for legitimate events.', project: 'Trurism', caseStudyUrl: '/work/trurism', tags: ['infrastructure'] },
+]
+
 export const MASCOT_MESSAGES = [
   'Ask me anything about Parshvi',
   'Published book chapter: energy forecasting',

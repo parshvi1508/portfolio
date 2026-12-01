@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { EXPERIENCE } from '@/lib/data'
+import { TiltCard } from '@/components/ui/TiltCard'
 
 type Exp = typeof EXPERIENCE[number]
 
@@ -192,7 +193,9 @@ export function Experience() {
 
         <div className="px-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {items.map((exp, i) => (
-            <ExperienceCard key={i} exp={exp} onOpen={setDialogExp} />
+            <TiltCard key={i}>
+              <ExperienceCard exp={exp} onOpen={setDialogExp} />
+            </TiltCard>
           ))}
         </div>
       </section>

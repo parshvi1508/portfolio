@@ -3,6 +3,7 @@
 import { useRef, useState } from 'react'
 import { motion, useInView, AnimatePresence } from 'framer-motion'
 import { ACHIEVEMENTS } from '@/lib/data'
+import { TiltCard } from '@/components/ui/TiltCard'
 
 const TYPE_MASCOT: Record<string, string> = {
   publication: '/mochi_paper.png',
@@ -100,8 +101,8 @@ export function Achievements() {
             {ACHIEVEMENTS.map((item, i) => {
               const accent = TYPE_ACCENT[item.type] ?? '#9d7bff'
               return (
+                <TiltCard key={item.label}>
                 <motion.button
-                  key={item.label}
                   initial={{ opacity: 0, y: 20 }}
                   animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
                   transition={{ duration: 0.4, delay: i * 0.07, ease: 'easeOut' }}
@@ -143,6 +144,7 @@ export function Achievements() {
 
                   <div style={{ height: 2, background: `linear-gradient(to right, ${accent}, transparent)`, opacity: 0.5, borderRadius: 1 }} />
                 </motion.button>
+                </TiltCard>
               )
             })}
           </div>

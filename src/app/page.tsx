@@ -7,6 +7,7 @@ import { Now } from '@/components/now/Now'
 import { Education } from '@/components/education/Education'
 import { Positions } from '@/components/positions/Positions'
 import { Contact } from '@/components/contact/Contact'
+import { DecisionGrid } from '@/components/decisions/DecisionGrid'
 import { SectionDivider } from '@/components/ui/SectionDivider'
 
 export default function HomePage() {
@@ -21,6 +22,8 @@ export default function HomePage() {
         <div className="section-breathe"><ProjectGrid /></div>
         <SectionDivider />
         <div className="section-breathe"><Achievements /></div>
+        <SectionDivider />
+        <div className="section-breathe"><DecisionGrid /></div>
         <SectionDivider />
         <div className="section-breathe"><Now /></div>
         <SectionDivider />
