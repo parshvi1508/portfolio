@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { CASE_STUDIES } from '@/lib/data'
 import { CaseStudyLayout } from '@/components/work/CaseStudyLayout'
+import { ArchDiagram } from '@/components/work/ArchDiagram'
 
 export const metadata: Metadata = {
   title: 'Trurism Backend',
@@ -16,6 +17,7 @@ export default function TrurismsPage() {
         ...data,
         stack: data.stack,
       }}
+      sidebar={<ArchDiagram />}
     />
   )
 }
