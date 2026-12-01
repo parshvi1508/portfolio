@@ -1,8 +1,14 @@
 'use client'
 
 import { useState, useEffect, useRef, useMemo } from 'react'
+import dynamic from 'next/dynamic'
 import { motion, AnimatePresence } from 'framer-motion'
 import { EXPERIENCE, PROJECTS, ACHIEVEMENTS, META } from '@/lib/data'
+
+const TerminalMode = dynamic(
+  () => import('@/components/terminal/TerminalMode').then((m) => m.TerminalMode),
+  { ssr: false }
+)
 
 interface CommandItem {
   id: string
@@ -93,11 +99,21 @@ function buildIndex(): CommandItem[] {
     },
   })
 
+  items.push({
+    id: 'action-terminal',
+    label: 'Terminal mode',
+    category: 'Easter egg',
+    action: () => {
+      window.dispatchEvent(new CustomEvent('open-terminal'))
+    },
+  })
+
   return items
 }
 
 export function CommandPalette() {
   const [open, setOpen] = useState(false)
+  const [terminalOpen, setTerminalOpen] = useState(false)
   const [query, setQuery] = useState('')
   const [selectedIndex, setSelectedIndex] = useState(0)
   const inputRef = useRef<HTMLInputElement>(null)
@@ -126,11 +142,17 @@ export function CommandPalette() {
     function onCustomOpen() {
       setOpen(true)
     }
+    function onTerminal() {
+      setOpen(false)
+      setTerminalOpen(true)
+    }
     window.addEventListener('keydown', onKeyDown)
     window.addEventListener('open-command-palette', onCustomOpen)
+    window.addEventListener('open-terminal', onTerminal)
     return () => {
       window.removeEventListener('keydown', onKeyDown)
       window.removeEventListener('open-command-palette', onCustomOpen)
+      window.removeEventListener('open-terminal', onTerminal)
     }
   }, [])
 
@@ -144,6 +166,11 @@ export function CommandPalette() {
 
   useEffect(() => {
     setSelectedIndex(0)
+    if (query === '~') {
+      setOpen(false)
+      setTerminalOpen(true)
+      setQuery('')
+    }
   }, [query])
 
   function execute(item: CommandItem) {
@@ -169,6 +196,8 @@ export function CommandPalette() {
   }, [selectedIndex])
 
   return (
+    <>
+    {terminalOpen && <TerminalMode onExit={() => setTerminalOpen(false)} />}
     <AnimatePresence>
       {open && (
         <>
@@ -228,5 +257,6 @@ export function CommandPalette() {
         </>
       )}
     </AnimatePresence>
+    </>
   )
 }
