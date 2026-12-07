@@ -44,6 +44,12 @@ function ProjectSpread({ project, index, total }: { project: Project; index: num
   )
   const exitOpacity = useTransform(scrollYProgress, [0.75, 0.95], [1, 0])
 
+  const midOpacity = useTransform(
+    scrollYProgress,
+    [0, 0.1, 0.25, 0.75, 0.95],
+    [0, 0, 1, 1, 0]
+  )
+
   // Terracotta connector line
   const lineWidth = useTransform(scrollYProgress, [0.2, 0.5], ['0%', '100%'])
   const lineOpacity = useTransform(scrollYProgress, [0.15, 0.3, 0.8, 0.95], [0, 1, 1, 0])
@@ -53,11 +59,7 @@ function ProjectSpread({ project, index, total }: { project: Project; index: num
       ref={ref}
       className="project-spread"
       style={{
-        opacity: isLast ? spreadOpacity : useTransform(
-          scrollYProgress,
-          [0, 0.1, 0.25, 0.75, 0.95],
-          [0, 0, 1, 1, 0]
-        ),
+        opacity: isLast ? spreadOpacity : midOpacity,
       }}
     >
       {/* Terracotta connector line */}
@@ -206,6 +208,16 @@ export function ProjectsCinematic() {
 
   return (
     <section ref={ref} id="work" className="projects-cinematic" aria-labelledby="work-heading">
+      <video
+        className="section-video-bg section-video-bg--light"
+        src="/projects-bg.mp4"
+        autoPlay
+        muted
+        loop
+        playsInline
+        aria-hidden
+      />
+      <div className="section-video-overlay section-video-overlay--light" aria-hidden />
       <div className="projects-transition">
         <motion.div className="projects-transition-line" style={{ scaleY: lineScale }} />
       </div>

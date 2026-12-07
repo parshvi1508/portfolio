@@ -594,6 +594,16 @@ export function InsightsCinematic() {
 
   return (
     <section ref={ref} id="insights" className="insights-cinematic" aria-labelledby="insights-heading">
+      <video
+        className="section-video-bg section-video-bg--light"
+        src="/insights-bg.mp4"
+        autoPlay
+        muted
+        loop
+        playsInline
+        aria-hidden
+      />
+      <div className="section-video-overlay section-video-overlay--light" aria-hidden />
       <div className="insights-transition">
         <motion.div className="insights-transition-line" style={{ scaleY: lineScale }} />
       </div>
@@ -608,6 +618,12 @@ export function InsightsCinematic() {
         <h2 id="insights-heading" className="insights-title">
           <WordReveal text="INSIGHTS" />
         </h2>
+        <FadeUp delay={0.3}>
+          <p className="insights-intro">
+            Published research, independent investigations, and technical deep-dives&mdash;each
+            asking a question the documentation didn&apos;t answer.
+          </p>
+        </FadeUp>
       </div>
 
       <div className="insights-spreads">

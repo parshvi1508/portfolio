@@ -30,6 +30,7 @@ export function HeroLab() {
         setTimeout(() => handleAnalyze(), 800)
       }
     })
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   async function handleAnalyze() {

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion'
+import Image from 'next/image'
 
 /* ── Screen 1: Introduction ─────────────────── */
 
@@ -44,7 +45,7 @@ function ScreenIntro() {
           </div>
 
           <p className="about-s1-lead">
-            I'm Parshvi Jain, an engineer working across applied AI, backend engineering and research.
+            I&apos;m Parshvi Jain, an engineer working across applied AI, backend engineering and research.
           </p>
 
           <p className="about-s1-body">
@@ -57,7 +58,7 @@ function ScreenIntro() {
         </motion.div>
 
         <motion.div className="about-s1-portrait" style={{ y: imgY, scale: imgScale }}>
-          <img src="/about-1.png" alt="" loading="eager" />
+          <Image src="/about-1.png" alt="" width={600} height={800} priority />
         </motion.div>
       </div>
     </motion.div>
@@ -94,7 +95,7 @@ function ScreenEducation() {
 
       <div className="about-s2-layout">
         <motion.div className="about-s2-portrait" style={{ y: imgY }}>
-          <img src="/about-2.png" alt="" loading="lazy" />
+          <Image src="/about-2.png" alt="" width={600} height={800} />
         </motion.div>
 
         <motion.div className="about-s2-content" style={{ y: textY }}>
@@ -291,7 +292,7 @@ function ScreenExperience() {
         </motion.div>
 
         <motion.div className="about-s3-portrait" style={{ y: imgY }}>
-          <img src="/about-3.png" alt="" loading="lazy" />
+          <Image src="/about-3.png" alt="" width={600} height={800} />
         </motion.div>
       </div>
     </motion.div>
