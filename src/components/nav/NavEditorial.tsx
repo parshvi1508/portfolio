@@ -5,8 +5,8 @@ import Link from 'next/link'
 
 const NAV_LINKS = [
   { href: '#about', label: 'About' },
-  { href: '#work', label: 'Work' },
-  { href: '/publications', label: 'Research' },
+  { href: '#work', label: 'Projects' },
+  { href: '/publications', label: 'Insights' },
   { href: '#contact', label: 'Contact' },
 ]
 

@@ -1,55 +1,109 @@
 'use client'
 
-import { useRef } from 'react'
-import { motion, useScroll, useTransform } from 'framer-motion'
+import { useRef, useState } from 'react'
+import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion'
+import Image from 'next/image'
 import { PROJECTS } from '@/lib/data'
 import type { Project } from '@/lib/data'
 
-function ProjectRow({ project, index }: { project: Project; index: number }) {
+function ProjectCard({ project, index }: { project: Project; index: number }) {
   const ref = useRef<HTMLDivElement>(null)
+  const [expanded, setExpanded] = useState(false)
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ['start end', 'end start'],
   })
 
-  const y = useTransform(scrollYProgress, [0, 0.5, 1], [60, 0, -30])
-  const opacity = useTransform(scrollYProgress, [0, 0.2, 0.8, 1], [0, 1, 1, 0])
+  const clipReveal = useTransform(scrollYProgress, [0, 0.25, 0.4], [100, 100, 0])
+  const opacity = useTransform(scrollYProgress, [0, 0.15, 0.3], [0, 0, 1])
+  const y = useTransform(scrollYProgress, [0, 0.25, 0.4], [80, 40, 0])
+
+  const isEven = index % 2 === 0
 
   return (
-    <motion.div ref={ref} className="project-row" style={{ y, opacity }}>
-      <div className="project-row-number">
-        {String(index + 1).padStart(2, '0')}
-      </div>
+    <motion.div
+      ref={ref}
+      className={`project-card ${isEven ? 'project-card-left' : 'project-card-right'}`}
+      style={{ opacity, y }}
+    >
+      <motion.div
+        className="project-card-image-wrap"
+        style={{
+          clipPath: useTransform(clipReveal, (v) =>
+            isEven
+              ? `inset(0 ${v}% 0 0)`
+              : `inset(0 0 0 ${v}%)`
+          ),
+        }}
+      >
+        <div className="project-card-image-inner">
+          <Image
+            src={project.image}
+            alt={project.name}
+            fill
+            sizes="(max-width: 768px) 100vw, 50vw"
+            className="project-card-img"
+          />
+          <div className="project-card-image-overlay" />
+        </div>
+      </motion.div>
 
-      <div className="project-row-content">
-        <h3 className="project-row-name">{project.name}</h3>
-        <p className="project-row-tagline">{project.tagline.replace(/&apos;/g, "'")}</p>
-
-        <div className="project-row-stack">
-          {project.stack.slice(0, 4).map((s) => (
-            <span key={s} className="project-row-tag">{s}</span>
-          ))}
-          {project.stack.length > 4 && (
-            <span className="project-row-tag project-row-tag-more">+{project.stack.length - 4}</span>
-          )}
+      <div className="project-card-info">
+        <div className="project-card-number">
+          {String(index + 1).padStart(2, '0')} /
         </div>
 
-        {project.metric && (
-          <div className="project-row-metric">{project.metric}</div>
-        )}
-      </div>
+        <h3 className="project-card-name">{project.name}</h3>
+        <p className="project-card-tagline">{project.tagline}</p>
 
-      <div className="project-row-links">
-        {project.github && (
-          <a href={project.github} target="_blank" rel="noopener noreferrer" className="project-row-link">
-            GitHub <span aria-hidden>↗</span>
-          </a>
-        )}
-        {(project.demo || project.vercelDemo) && (
-          <a href={project.demo || project.vercelDemo} target="_blank" rel="noopener noreferrer" className="project-row-link project-row-link-accent">
-            Live <span aria-hidden>↗</span>
-          </a>
-        )}
+        <div className="project-card-skills">
+          {project.skills.map((s) => (
+            <span key={s} className="project-card-skill">{s}</span>
+          ))}
+        </div>
+
+        <div className="project-card-stack">
+          {project.stack.map((s) => (
+            <span key={s} className="project-row-tag">{s}</span>
+          ))}
+        </div>
+
+        <button
+          className="project-card-toggle"
+          onClick={() => setExpanded(!expanded)}
+          aria-expanded={expanded}
+        >
+          {expanded ? 'Less' : 'Key highlights'} <span aria-hidden>{expanded ? '−' : '+'}</span>
+        </button>
+
+        <AnimatePresence>
+          {expanded && (
+            <motion.ul
+              className="project-card-bullets"
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: 'auto', opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+            >
+              {project.bullets.map((b, i) => (
+                <li key={i}>{b}</li>
+              ))}
+            </motion.ul>
+          )}
+        </AnimatePresence>
+
+        <div className="project-card-links">
+          {project.github && (
+            <a href={project.github} target="_blank" rel="noopener noreferrer" className="project-card-link">
+              GitHub <span aria-hidden>↗</span>
+            </a>
+          )}
+          {(project.demo || project.vercelDemo) && (
+            <a href={project.demo || project.vercelDemo} target="_blank" rel="noopener noreferrer" className="project-card-link project-card-link-accent">
+              Live Demo <span aria-hidden>↗</span>
+            </a>
+          )}
+        </div>
       </div>
     </motion.div>
   )
@@ -70,18 +124,19 @@ export function ProjectsCinematic() {
       </div>
 
       <div className="projects-header">
-        <div className="about-eyebrow">
-          <span className="about-eyebrow-line" />
-          <span>05 / Selected Work</span>
+        <div className="about-eyebrow" style={{ justifyContent: 'flex-start' }}>
+          <span className="about-eyebrow-line" style={{ background: 'var(--accent)' }} />
+          <span style={{ color: 'var(--text-muted)' }}>05 / Selected Work</span>
         </div>
-        <h2 id="work-heading" className="projects-title">
-          Things I built.
+        <h2 id="work-heading" className="projects-title-editorial">
+          PROJECTS<br />
+          <span className="projects-title-sub">SELECTED WORK</span>
         </h2>
       </div>
 
-      <div className="projects-list">
+      <div className="projects-grid">
         {PROJECTS.map((project, i) => (
-          <ProjectRow key={project.slug} project={project} index={i} />
+          <ProjectCard key={project.slug} project={project} index={i} />
         ))}
       </div>
     </section>

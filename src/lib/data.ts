@@ -92,6 +92,8 @@ export interface Project {
   tagline: string
   description: string
   stack: string[]
+  skills: string[]
+  bullets: string[]
   github: string
   caseStudy?: string
   demo?: string
@@ -100,81 +102,105 @@ export interface Project {
   badge?: string
   hasLiveDemo?: boolean
   metric?: string
+  image: string
 }
 
 export const PROJECTS: Project[] = [
   {
     slug: 'xai-forensics',
     name: 'XAI Forensics',
-    tagline:
-      'Shows why a transformer made a decision, not just what it decided. Three-layer forensic inspection with a live demo.',
+    tagline: 'Transformer Decision Inspection Tool',
     description:
-      'A 3-panel forensic system using LIME token attribution (300 perturbation samples), greedy counterfactual removal, and dual-model divergence scoring across DistilBERT-SST2 and Twitter-RoBERTa. Models chosen for domain mismatch so disagreement reflects genuine linguistic ambiguity. Attention weights rejected as explanations per Jain and Wallace 2019. Dockerized FastAPI backend with 4 endpoints and per-request latency tracking; Next.js dashboard on Vercel.',
-    stack: ['LIME', 'DistilBERT', 'PyTorch', 'FastAPI', 'HuggingFace', 'Next.js', 'Docker'],
+      'Three-probe forensic system: LIME token attribution, greedy counterfactual removal, and dual-model divergence across DistilBERT and RoBERTa. Live on Vercel + HF Spaces at $0 infra cost.',
+    stack: ['Python', 'PyTorch', 'FastAPI', 'HuggingFace', 'LIME', 'Next.js', 'Docker'],
+    skills: ['Explainable AI', 'NLP', 'Model Interpretability', 'API Design'],
+    bullets: [
+      'Built 3 independent probes: LIME attribution (300 perturbation samples), greedy counterfactual removal, and dual-model divergence scoring',
+      'Unified 2 incompatible model output schemas behind a single predict_proba adapter in 141 lines',
+      'Deployed to HF Spaces (Docker) + Vercel frontend with $0 monthly infrastructure cost',
+      '5 FastAPI routes serving a 994-line Next.js frontend with Promise.allSettled for partial-failure resilience',
+    ],
     github: 'https://github.com/parshvi1508/xai-forensics',
     caseStudy: '/work/xai-forensics',
     vercelDemo: 'https://xai-forensics.vercel.app',
-    metric: '500ms per-request LIME attribution',
+    metric: '3 probes, $0 infra',
+    image: '/projects/xai-forensics-hero.png',
   },
   {
     slug: 'renewable-forecasting',
     name: 'Pan-India Renewable Energy Forecasting',
-    tagline:
-      'India&apos;s grid needs to know tomorrow&apos;s sun and wind together, not separately. This model does both - 2.2% error, Published 2026.',
-    metric: '2.2% MAPE | Published Book Chapter',
+    tagline: 'IEEE Published LSTM Forecasting System',
     description:
-      '4-layer LSTM (13K params) with 60-day sliding windows, dropout-based uncertainty quantification (95% prediction intervals). Jointly forecasts energy consumption and renewable generation across 40+ states. Outperforms ARIMA (4.8%), linear regression (6.1%), and exponential smoothing (5.3%). RMSE 0.15 GWh (p < 0.01). Automated ingestion of 96,360+ hourly records from AWS S3. Sub-1s CPU inference. Published as book chapter in AI-Driven Innovation for Industry 4.0 to Society 5.0 (CRC Press, 2026).',
-    stack: ['TensorFlow', 'LSTM', 'scikit-learn', 'AWS S3', 'Python'],
+      'Joint consumption + generation forecasting across 40+ Indian states. Published at IEEE ICADIS 2025.',
+    stack: ['Python', 'TensorFlow', 'LSTM', 'scikit-learn', 'pandas'],
+    skills: ['Deep Learning', 'Time Series', 'Data Engineering', 'Research'],
+    bullets: [
+      'Achieved 2.2% MAPE jointly forecasting energy consumption and renewable generation across 40+ states',
+      'Built ETL pipeline reconciling 59 heterogeneous government reports with drifting headers and 3 file formats',
+      'Automated ingestion of 4.9M+ rows from ONS S3 covering 905K hourly demand records (2000 to 2025)',
+      'Outperformed ARIMA (4.8%), linear regression (6.1%), and exponential smoothing (5.3%) baselines',
+    ],
     github: 'https://github.com/parshvi1508/renewable-forecasting',
     caseStudy: '/work/renewable-forecasting',
+    metric: '2.2% MAPE, 96K+ records',
+    image: '/projects/renewable-forecasting-hero.png',
   },
   {
     slug: 'lumen-crm',
-    name: 'Lumen: Verifiable AI CRM',
-    tagline:
-      'Every AI recommendation ships with the numbers it cites. Verifiable AI for D2C brands, with reasoning shown before you act.',
+    name: 'LUMEN',
+    tagline: 'Verifiable-AI CRM',
     description:
-      'AI-native CRM for D2C brands built as two decoupled FastAPI services that communicate over HTTP only. crm_api handles ingest, segments, campaigns, AI endpoints, and receipt callbacks. channel_service stubs messaging delivery and calls back into the CRM. Every AI output ships with the grounded data behind it, and a plain-English-to-customer-segment builder shows its reasoning so non-technical users can verify the model. 17 test suites, schema-validated LLM outputs, and retry-on-failure with provider fallback.',
-    stack: ['FastAPI', 'Next.js', 'PostgreSQL', 'Docker', 'LLM'],
+      'AI-native CRM where every recommendation ships with the numbers it cites. Whitelist AST-to-SQL compiler validates both human and LLM-generated queries.',
+    stack: ['FastAPI', 'Next.js', 'PostgreSQL', 'SQLAlchemy 2.0', 'LLM (Groq/OpenRouter)'],
+    skills: ['Backend Architecture', 'AI Integration', 'Database Design', 'Testing'],
+    bullets: [
+      'Built idempotent receipt ingestion with UNIQUE constraints and INSERT ON CONFLICT for zero duplicate processing',
+      'Wrote a whitelist AST-to-SQL segment compiler (6 fields, 16 comparators, depth 5) that validates LLM-generated queries',
+      '4 AI marketing endpoints with grounding check that rejects narratives citing absent numbers',
+      '119 pytest functions across 20 test files covering 25 CRM API routes and 3 channel service routes',
+    ],
     github: 'https://github.com/parshvi1508/LUMEN_Backend',
     demo: 'https://lumencrm-frontend.vercel.app/dashboard',
     caseStudy: '/work/lumen-crm',
-    metric: '17 test suites | schema-validated LLM outputs',
+    metric: '119 tests, 10K+ LOC',
+    image: '/projects/lumen-crm-hero.png',
+  },
+  {
+    slug: 'elearning-ism',
+    name: 'Student Dropout Prediction',
+    tagline: 'Uncertainty Quantification with Dempster-Shafer',
+    description:
+      'Three-model ensemble: IsolationForest anomaly detection, RandomForest dropout prediction, and expert rules combined via from-scratch Dempster-Shafer fusion.',
+    stack: ['Python', 'scikit-learn', 'FastAPI', 'Next.js'],
+    skills: ['ML Pipelines', 'Uncertainty Quantification', 'Evidence Theory', 'Full Stack'],
+    bullets: [
+      'Combined IsolationForest (100 trees) + RandomForest (200 trees) + expert rules via custom Dempster-Shafer fusion',
+      'SMOTE rebalancing expanded minority class from 1,949 to 2,730 samples for fair model training',
+      'Anomaly-derived features contributed 19.3% combined RF importance (3 of top 10 features)',
+      'Split deploy architecture: 8 FastAPI endpoints on Render + 6 Next.js proxy routes on Vercel',
+    ],
+    github: 'https://github.com/parshvi1508/Anomalies_ML',
+    demo: 'https://anomalies-ml-bgdn.vercel.app/',
+    metric: '0.857 recall, 3-model fusion',
+    image: '/projects/elearning-ism-hero.png',
   },
   {
     slug: 'data-analyst-agent',
     name: 'Data Analyst Agent API',
-    tagline:
-      'Drop any file, get a structured analysis back. Gemini 2.5 primary with OpenRouter fallback - it keeps running even when the model goes down.',
+    tagline: 'LLM Code-Generation + Execution Pipeline',
     description:
-      'Automated analysis API with a 3-stage Extract-Analyze-Format pipeline supporting 7 file formats. Semaphore-based concurrency (max 3 parallel requests), sandboxed Docker execution with UUID isolation per request. 4-attempt exponential backoff: Gemini 2.5-Flash primary with OpenRouter fallback so the system keeps serving even when the primary model endpoint goes down.',
-    stack: ['FastAPI', 'Gemini 2.5', 'Docker', 'OpenRouter', 'Python'],
+      'Automated analysis API: Gemini 2.5 generates analysis code, sandboxed subprocess executes it, 6-step DPI reduction ensures plots stay under 100KB.',
+    stack: ['Python', 'FastAPI', 'Gemini 2.5', 'Docker', 'OpenRouter'],
+    skills: ['LLM Engineering', 'API Design', 'Sandboxed Execution', 'Failover Systems'],
+    bullets: [
+      'Built a 1,119-line FastAPI service that generates and executes analysis code via LLM',
+      'Designed 6-step DPI reduction ladder to keep all generated plots under 100KB ceiling',
+      'Implemented 10-key x 5-model failover strategy across Gemini and OpenRouter providers',
+      'Sandboxed execution with UUID isolation per request prevents cross-request data leakage',
+    ],
     github: 'https://github.com/parshvi1508/data-analyst-agent',
-    metric: '7 formats | 3 parallel max | auto fallback',
-  },
-  {
-    slug: 'elearning-ism',
-    name: 'E-Learning Intelligent System',
-    tagline:
-      'Three models watching one student: one flags if they&apos;re stuck, one predicts if they&apos;ll drop out, one recommends what to study next.',
-    description:
-      'Complete Intelligent System Model (ISM) for e-learning platforms. Anomaly detection uses Isolation Forest combined with Dempster-Shafer Theory for evidence combination. Dropout prediction runs on Random Forest. Hybrid recommendation engine combines content-based, collaborative, and rule-based approaches to surface personalized study paths.',
-    stack: ['Python', 'Isolation Forest', 'Random Forest', 'scikit-learn', 'Dempster-Shafer'],
-    github: 'https://github.com/parshvi1508/Anomalies_ML',
-    demo: 'https://anomalies-ml-bgdn.vercel.app/',
-    metric: 'Isolation Forest + Dempster-Shafer fusion',
-  },
-  {
-    slug: 'studyroom-syncora',
-    name: 'Syncora: Collaborative Study Rooms',
-    tagline:
-      'Shared study rooms where everyone sees the same state. Built so the session never splits - the server owns the truth, not the browser.',
-    description:
-      'Collaborative study platform with realtime chat and server-authoritative session tracking. Presence awareness shows who is online and active. The server owns session truth so no client can create split-brain room state. Built for groups that need a shared, persistent study space without a cluttered tool.',
-    stack: ['Next.js', 'WebSockets', 'PostgreSQL', 'TypeScript'],
-    github: 'https://github.com/parshvi1508/studyroom',
-    metric: 'Server-authoritative | no client desync',
-    demo: 'https://studyroom-syncora.vercel.app/',
+    metric: '1.1K LOC, 5-model failover',
+    image: '/projects/data-analyst-agent-hero.png',
   },
 ]
 

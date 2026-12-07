@@ -72,10 +72,6 @@ export function ContactCinematic() {
           </a>
         </div>
 
-        <a href={META.calUrl} target="_blank" rel="noopener noreferrer" className="contact-cta">
-          Book a call <span aria-hidden>→</span>
-        </a>
-
         <div className="contact-footer">
           <span>Parshvi Jain &copy; 2026</span>
         </div>
