@@ -25,6 +25,13 @@ yarn-error.log*
 .DS_Store
 Thumbs.db
 
+# Source asset files in root (originals copied to public/)
+/*.mp4
+/*.jfif
+/*.webp
+/*.png
+!public/
+
 # IDE
 .vscode/
 .idea/

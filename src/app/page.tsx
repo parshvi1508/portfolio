@@ -2,6 +2,7 @@ import { NavEditorial } from '@/components/nav/NavEditorial'
 import { HeroCinematic } from '@/components/hero/HeroCinematic'
 import { AboutCinematic } from '@/components/about/AboutCinematic'
 import { ProjectsCinematic } from '@/components/projects/ProjectsCinematic'
+import { InsightsCinematic } from '@/components/insights/InsightsCinematic'
 import { ContactCinematic } from '@/components/contact/ContactCinematic'
 
 export default function HomePage() {
@@ -12,6 +13,7 @@ export default function HomePage() {
         <HeroCinematic />
         <AboutCinematic />
         <ProjectsCinematic />
+        <InsightsCinematic />
       </main>
       <ContactCinematic />
     </>

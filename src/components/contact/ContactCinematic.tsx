@@ -25,6 +25,17 @@ export function ContactCinematic() {
 
   return (
     <footer ref={ref} id="contact" className="contact-cinematic" aria-label="Contact and footer">
+      <video
+        className="section-video-bg"
+        src="/contact-bg.mp4"
+        autoPlay
+        muted
+        loop
+        playsInline
+        aria-hidden
+      />
+      <div className="section-video-overlay section-video-overlay--heavy" aria-hidden />
+
       <motion.div className="contact-inner" style={{ opacity, y }}>
         <div className="about-eyebrow" style={{ justifyContent: 'center' }}>
           <span className="about-eyebrow-line" />
@@ -36,7 +47,7 @@ export function ContactCinematic() {
         </h2>
 
         <p className="contact-sub">
-          Because a model nobody can check is a model nobody will use.
+          No one trusts a model nobody can sue.
         </p>
 
         <div className="contact-grid">
