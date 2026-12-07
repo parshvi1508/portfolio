@@ -33,25 +33,37 @@ export function NavEditorial() {
   const [atHero, setAtHero] = useState(true)
   const [menuOpen, setMenuOpen] = useState(false)
 
+  const [onDark, setOnDark] = useState(true)
+
   useEffect(() => {
     const onScroll = () => {
       const y = window.scrollY
       setScrolled(y > 80)
       setAtHero(y < window.innerHeight * 0.8)
+
+      const aboutEl = document.getElementById('about')
+      if (aboutEl) {
+        const rect = aboutEl.getBoundingClientRect()
+        const inAbout = rect.top < 64 && rect.bottom > 64
+        setOnDark(y < window.innerHeight * 0.8 || inAbout)
+      } else {
+        setOnDark(y < window.innerHeight * 0.8)
+      }
     }
     window.addEventListener('scroll', onScroll, { passive: true })
     onScroll()
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  const textColor = atHero ? 'text-white/80' : 'text-[var(--text-primary)]'
-  const hoverColor = atHero ? 'hover:text-white' : 'hover:text-[var(--accent)]'
+  const textColor = onDark ? 'text-white/80' : 'text-[var(--text-primary)]'
+  const hoverColor = onDark ? 'hover:text-white' : 'hover:text-[var(--accent)]'
 
   return (
     <header
       className={[
         'nav-editorial',
-        scrolled ? 'scrolled' : '',
+        scrolled && !onDark ? 'scrolled' : '',
+        scrolled && onDark ? 'scrolled-dark' : '',
         atHero ? 'at-hero' : '',
       ].join(' ')}
     >
@@ -78,7 +90,7 @@ export function NavEditorial() {
             </a>
           ))}
           <span
-            className={`w-2 h-2 rounded-full ${atHero ? 'bg-white/40' : 'bg-[var(--accent)]'} transition-colors`}
+            className={`w-2 h-2 rounded-full ${onDark ? 'bg-white/40' : 'bg-[var(--accent)]'} transition-colors`}
             aria-hidden
           />
         </div>
