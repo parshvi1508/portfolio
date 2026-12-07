@@ -150,7 +150,6 @@ const ROLES = [
     title: 'Product Owner',
     company: 'OneBanc',
     bullets: [
-      'Own Forward Proxy: CSV-based config system for partner API integrations',
       'Automated marketing email workflow end-to-end: campaign scheduling, pipeline ownership',
       'Improved design team efficiency 40% through automation of QC process',
     ],
