@@ -1,12 +1,9 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
-import { motion, useScroll, useTransform } from 'framer-motion'
+import { useEffect, useRef, useState } from 'react'
+import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion'
 
-/* ── Screen 1: Introduction ─────────────────────────────────────────
-   Full-bleed portrait overlapping large "ABOUT" watermark.
-   Text floats over darkened video with staggered reveal.
-   ──────────────────────────────────────────────────────────────────── */
+/* ── Screen 1: Introduction ─────────────────── */
 
 function ScreenIntro() {
   const ref = useRef<HTMLDivElement>(null)
@@ -67,10 +64,7 @@ function ScreenIntro() {
   )
 }
 
-/* ── Screen 2: Education ────────────────────────────────────────────
-   Large typographic university names as design elements.
-   Portrait anchored left. Education details reveal progressively.
-   ──────────────────────────────────────────────────────────────────── */
+/* ── Screen 2: Education ────────────────────── */
 
 function ScreenEducation() {
   const ref = useRef<HTMLDivElement>(null)
@@ -139,6 +133,7 @@ function ScreenEducation() {
               <span className="about-s2-extra-label">Competitive</span>
               <span className="about-s2-extra-value">CodeChef 4-star (1904)</span>
               <span className="about-s2-extra-value">Switch Case 2024: Top 20 worldwide</span>
+              <span className="about-s2-extra-value">ACM-W Vice-Chair: Most Active Chapter, ACM India Region 2</span>
             </div>
           </div>
         </motion.div>
@@ -147,9 +142,92 @@ function ScreenEducation() {
   )
 }
 
-/* ── Screen 3: Experience & Research ────────────────────────────────
-   Clean timeline. Portrait on right. Research as separate element.
-   ──────────────────────────────────────────────────────────────────── */
+/* ── Experience Role Card (hover to expand) ─── */
+
+const ROLES = [
+  {
+    period: '2026 / Present',
+    title: 'Product Owner',
+    company: 'OneBanc',
+    bullets: [
+      'Own Forward Proxy: CSV-based config system for partner API integrations',
+      'Automated marketing email workflow end-to-end: campaign scheduling, pipeline ownership',
+      'Improved design team efficiency 40% through automation of QC process',
+    ],
+  },
+  {
+    period: '2025 / Present',
+    title: 'AI/ML Research Trainee',
+    company: 'Acadence',
+    bullets: [
+      'Built bimodal fusion layers (text, audio/video) for sentiment classification on CMU-MOSI and CMU-MOSEI',
+      'Ran ablation across 3 fusion architectures; encoder fine-tuning lifted Macro-F1 by 7.4pp',
+    ],
+  },
+  {
+    period: '2025 / 2026',
+    title: 'Backend Developer',
+    company: 'Trurism',
+    bullets: [
+      'Shipped 22-module FastAPI backend with JWT/RBAC auth, Redis caching, rate limiting',
+      'Designed hold-confirm split-payment flow with pessimistic row locks and webhook idempotency',
+    ],
+  },
+  {
+    period: '2025',
+    title: 'Backend Developer',
+    company: 'MedEvidences AI',
+    bullets: [
+      'Migrated healthcare AI platform from Flask to async FastAPI; rebuilt 30+ REST APIs',
+      'Led zero-downtime PostgreSQL migration (Azure to AWS RDS) using async SQLAlchemy',
+    ],
+  },
+]
+
+function RoleCard({ role }: { role: typeof ROLES[0] }) {
+  const [hovered, setHovered] = useState(false)
+
+  return (
+    <div
+      className="about-s3-role"
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+    >
+      <div className="about-s3-role-header">
+        <span className="about-s3-role-period">{role.period}</span>
+        <span className="about-s3-role-title">{role.title}</span>
+        <span className="about-s3-role-company">{role.company}</span>
+      </div>
+
+      <AnimatePresence>
+        {hovered && (
+          <motion.div
+            className="about-s3-role-expand"
+            initial={{ opacity: 0, height: 0, scale: 0.97 }}
+            animate={{ opacity: 1, height: 'auto', scale: 1 }}
+            exit={{ opacity: 0, height: 0, scale: 0.97 }}
+            transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+          >
+            <ul className="about-s3-role-bullets">
+              {role.bullets.map((b, i) => (
+                <motion.li
+                  key={i}
+                  initial={{ opacity: 0, x: -8 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: i * 0.08, duration: 0.3 }}
+                >
+                  {b}
+                </motion.li>
+              ))}
+            </ul>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  )
+}
+
+/* ── Screen 3: Experience & Research ────────── */
 
 function ScreenExperience() {
   const ref = useRef<HTMLDivElement>(null)
@@ -190,42 +268,22 @@ function ScreenExperience() {
 
           <div className="about-s3-timeline">
             <motion.div className="about-s3-timeline-line" style={{ height: lineHeight }} />
-
-            <div className="about-s3-role">
-              <span className="about-s3-role-period">2026 / Present</span>
-              <span className="about-s3-role-title">Product Owner</span>
-              <span className="about-s3-role-company">OneBanc</span>
-            </div>
-
-            <div className="about-s3-role">
-              <span className="about-s3-role-period">2025 / Present</span>
-              <span className="about-s3-role-title">AI/ML Research Trainee</span>
-              <span className="about-s3-role-company">Acadence</span>
-            </div>
-
-            <div className="about-s3-role">
-              <span className="about-s3-role-period">2025 / 2026</span>
-              <span className="about-s3-role-title">Backend Developer</span>
-              <span className="about-s3-role-company">Trurism</span>
-            </div>
-
-            <div className="about-s3-role">
-              <span className="about-s3-role-period">2025</span>
-              <span className="about-s3-role-title">Backend Developer</span>
-              <span className="about-s3-role-company">MedEvidences AI</span>
-            </div>
+            {ROLES.map((role, i) => (
+              <RoleCard key={i} role={role} />
+            ))}
           </div>
 
           <div className="about-s3-research">
             <span className="about-s3-research-label">Research & Publications</span>
-            <div className="about-s3-research-item">
-              <span className="about-s3-research-title">AI in Digital Forensics</span>
-              <span className="about-s3-research-pub">CRC Press / Book Chapter</span>
-            </div>
-            <div className="about-s3-research-item">
-              <span className="about-s3-research-title">Renewable Energy Forecasting</span>
-              <span className="about-s3-research-pub">IETE ICADIS 2025 / Accepted</span>
-            </div>
+            <a
+              href="https://www.taylorfrancis.com/chapters/oa-edit/10.1201/9781042029907-45/forecasting-renewable-energy-energy-demand-india-using-ai-roadmap-future-research-parshvi-jain-aashutosh-jha"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="about-s3-research-item about-s3-research-link"
+            >
+              <span className="about-s3-research-title">Forecasting Renewable Energy & Energy Demand in India Using AI</span>
+              <span className="about-s3-research-pub">IETE ICADIS 2025 / Taylor & Francis / DOI</span>
+            </a>
             <div className="about-s3-research-item">
               <span className="about-s3-research-title">AI Interpretation & Explainability</span>
               <span className="about-s3-research-pub">NIT Agartala 2026 / First Author</span>
@@ -241,7 +299,7 @@ function ScreenExperience() {
   )
 }
 
-/* ── Main About Section ─────────────────────────────────────────── */
+/* ── Main About Section ─────────────────────── */
 
 export function AboutCinematic() {
   const sectionRef = useRef<HTMLDivElement>(null)

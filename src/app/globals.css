@@ -79,35 +79,40 @@ body {
 
 .hero-name-bg {
   position: absolute;
-  left: 50%;
-  top: 45%;
-  transform: translate(-50%, -50%);
-  z-index: 4;
+  left: 15%;
+  top: 8%;
+  transform: none;
+  z-index: 2;
   font-family: var(--font-display), serif;
   font-weight: 900;
-  font-size: clamp(7rem, 15vw, 20rem);
-  line-height: 0.88;
+  font-size: clamp(6rem, 15vw, 20rem);
+  line-height: 0.85;
   letter-spacing: -0.03em;
-  color: rgba(255, 248, 235, 0.35);
-  text-align: center;
+  color: rgba(240, 230, 215, 0.6);
+  text-align: left;
   user-select: none;
   pointer-events: none;
   width: max-content;
 }
 
+.hero-name-jain {
+  display: inline-block;
+  padding-left: 18%;
+}
+
 .hero-portrait {
   position: absolute;
-  right: 5%;
+  right: 0;
   bottom: 0;
   height: 100%;
   width: auto;
-  max-width: 45%;
+  max-width: 50%;
   object-fit: contain;
   object-position: right bottom;
   z-index: 3;
   filter: grayscale(0.85) contrast(1.15);
-  mask-image: linear-gradient(to left, rgba(0,0,0,1) 30%, rgba(0,0,0,0.5) 65%, transparent 90%);
-  -webkit-mask-image: linear-gradient(to left, rgba(0,0,0,1) 30%, rgba(0,0,0,0.5) 65%, transparent 90%);
+  mask-image: linear-gradient(to left, rgba(0,0,0,1) 35%, rgba(0,0,0,0.5) 60%, transparent 85%);
+  -webkit-mask-image: linear-gradient(to left, rgba(0,0,0,1) 35%, rgba(0,0,0,0.5) 60%, transparent 85%);
 }
 
 .hero-gradient-overlay {
@@ -565,23 +570,43 @@ body {
 }
 
 .about-s3-role {
-  display: flex;
-  flex-direction: column;
-  gap: 0.15rem;
-  padding-bottom: 1.75rem;
   position: relative;
+  padding: 1rem 1.25rem;
+  padding-bottom: 1rem;
+  margin-bottom: 0.5rem;
+  border-radius: 6px;
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.about-s3-role:hover {
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06), 0 8px 32px rgba(0, 0, 0, 0.3);
 }
 
 .about-s3-role::before {
   content: '';
   position: absolute;
   left: -2rem;
-  top: 0.35rem;
+  top: 1.35rem;
   width: 5px;
   height: 5px;
   border-radius: 50%;
   background: var(--accent);
   transform: translateX(-2px);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.about-s3-role:hover::before {
+  transform: translateX(-2px) scale(1.4);
+  box-shadow: 0 0 8px rgba(196, 90, 60, 0.5);
+}
+
+.about-s3-role-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
 }
 
 .about-s3-role-period {
@@ -603,6 +628,38 @@ body {
   font-family: var(--font-inter), sans-serif;
   font-size: 0.8rem;
   color: rgba(255, 255, 255, 0.5);
+}
+
+.about-s3-role-expand {
+  overflow: hidden;
+}
+
+.about-s3-role-bullets {
+  list-style: none;
+  padding: 0.75rem 0 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.about-s3-role-bullets li {
+  font-family: var(--font-inter), sans-serif;
+  font-size: 0.78rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.5);
+  padding-left: 1rem;
+  position: relative;
+}
+
+.about-s3-role-bullets li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.55rem;
+  width: 4px;
+  height: 1px;
+  background: var(--accent);
 }
 
 .about-s3-research {
@@ -632,6 +689,23 @@ body {
   font-size: 0.88rem;
   color: rgba(255, 255, 255, 0.8);
   font-weight: 500;
+}
+
+.about-s3-research-link {
+  text-decoration: none;
+  padding: 0.75rem;
+  margin: -0.75rem;
+  margin-bottom: 0.25rem;
+  border-radius: 4px;
+  transition: background 0.3s;
+}
+
+.about-s3-research-link:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.about-s3-research-link .about-s3-research-pub {
+  color: var(--accent);
 }
 
 .about-s3-research-pub {

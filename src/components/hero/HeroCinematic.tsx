@@ -41,7 +41,7 @@ export function HeroCinematic() {
         aria-hidden
         style={{ scale: nameScale, opacity: nameOpacity }}
       >
-        PARSHVI<br />JAIN
+        PARSHVI<br /><span className="hero-name-jain">JAIN</span>
       </motion.div>
 
       <picture>
