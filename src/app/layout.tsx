@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
-import { Inter, JetBrains_Mono, Caveat } from 'next/font/google'
-import dynamic from 'next/dynamic'
+import { Inter, JetBrains_Mono, Caveat, Playfair_Display } from 'next/font/google'
 import './globals.css'
 import { META } from '@/lib/data'
 
@@ -24,25 +23,12 @@ const jetbrainsMono = JetBrains_Mono({
   weight: ['400', '500'],
 })
 
-const AmbientBlobs = dynamic(
-  () => import('@/components/background/AmbientBlobs').then((m) => m.AmbientBlobs),
-  { ssr: false }
-)
-
-const CommandPalette = dynamic(
-  () => import('@/components/command/CommandPalette').then((m) => m.CommandPalette),
-  { ssr: false }
-)
-
-const GlowCursor = dynamic(
-  () => import('@/components/cursor/GlowCursor').then((m) => m.GlowCursor),
-  { ssr: false }
-)
-
-const AgentMascot = dynamic(
-  () => import('@/components/agent/AgentMascot').then((m) => m.AgentMascot),
-  { ssr: false }
-)
+const playfair = Playfair_Display({
+  subsets: ['latin'],
+  variable: '--font-display',
+  display: 'swap',
+  weight: ['400', '600', '700', '800', '900'],
+})
 
 export const metadata: Metadata = {
   metadataBase: new URL(META.url),
@@ -75,18 +61,9 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable} ${caveat.variable}`}>
+    <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable} ${caveat.variable} ${playfair.variable}`}>
       <body>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem('theme');if(t==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}})();`,
-          }}
-        />
-        <AmbientBlobs />
         {children}
-        <CommandPalette />
-        <GlowCursor />
-        <AgentMascot />
       </body>
     </html>
   )

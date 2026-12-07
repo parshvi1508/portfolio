@@ -26,6 +26,7 @@ const config: Config = {
         sans: ['var(--font-inter)', 'system-ui', 'sans-serif'],
         mono: ['var(--font-jetbrains)', 'ui-monospace', 'monospace'],
         script: ['var(--font-caveat)', 'cursive'],
+        display: ['var(--font-display)', 'serif'],
       },
       maxWidth: {
         prose: '720px',
