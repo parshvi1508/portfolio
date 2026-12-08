@@ -50,14 +50,25 @@ function CloseIcon() {
 const NAV_LINKS = [
   { href: '/#experience', label: 'Experience' },
   { href: '/#work', label: 'Work' },
+  { href: '/publications', label: 'Publications' },
   { href: '/#now', label: 'Now' },
   { href: '/resume.pdf', label: 'Resume', external: true },
 ]
+
+const SECTION_IDS = ['experience', 'work', 'decisions', 'achievements', 'now', 'education', 'positions', 'contact']
+const SECTION_TO_NAV: Record<string, string> = {
+  experience: '/#experience',
+  work: '/#work',
+  projects: '/#work',
+  now: '/#now',
+}
 
 export function Nav() {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const [isDark, setIsDark] = useState(true)
+  const [scrollProgress, setScrollProgress] = useState(0)
+  const [activeSection, setActiveSection] = useState('')
 
   useEffect(() => {
     const stored = localStorage.getItem('theme')
@@ -65,9 +76,29 @@ export function Nav() {
   }, [])
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 64)
+    const onScroll = () => {
+      setScrolled(window.scrollY > 64)
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight
+      setScrollProgress(docHeight > 0 ? window.scrollY / docHeight : 0)
+    }
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActiveSection(entry.target.id)
+        })
+      },
+      { rootMargin: '-40% 0px -40% 0px', threshold: 0 }
+    )
+    SECTION_IDS.forEach((id) => {
+      const el = document.getElementById(id)
+      if (el) observer.observe(el)
+    })
+    return () => observer.disconnect()
   }, [])
 
   function toggleTheme() {
@@ -91,6 +122,11 @@ export function Nav() {
           : 'bg-transparent',
       ].join(' ')}
     >
+      <div
+        className="scroll-progress"
+        style={{ transform: `scaleX(${scrollProgress})` }}
+        aria-hidden
+      />
       <nav
         className="mx-auto max-w-content px-6 h-16 flex items-center justify-between"
         aria-label="Main navigation"
@@ -105,18 +141,35 @@ export function Nav() {
 
         {/* Desktop nav */}
         <div className="hidden sm:flex items-center gap-1">
-          {NAV_LINKS.map((l) => (
-            <a
-              key={l.label}
-              href={l.href}
-              target={l.external ? '_blank' : undefined}
-              rel={l.external ? 'noopener noreferrer' : undefined}
-              className="text-sm text-secondary hover:text-primary px-3 py-1.5 rounded-md hover:bg-elevated transition-all"
-            >
-              {l.label}
-              {l.external && <span aria-hidden className="ml-1 text-muted text-xs">↗</span>}
-            </a>
-          ))}
+          {NAV_LINKS.map((l) => {
+            const sectionId = l.href.replace('/#', '')
+            const isActive = SECTION_TO_NAV[activeSection] === l.href
+            return (
+              <a
+                key={l.label}
+                href={l.href}
+                target={l.external ? '_blank' : undefined}
+                rel={l.external ? 'noopener noreferrer' : undefined}
+                className={[
+                  'relative text-sm px-3 py-1.5 rounded-md transition-all',
+                  isActive ? 'text-primary' : 'text-secondary hover:text-primary hover:bg-elevated',
+                ].join(' ')}
+              >
+                {l.label}
+                {l.external && <span aria-hidden className="ml-1 text-muted text-xs">↗</span>}
+                {isActive && (
+                  <span className="absolute bottom-0 left-3 right-3 h-0.5 rounded-full bg-accent" />
+                )}
+              </a>
+            )
+          })}
+          <button
+            onClick={() => window.dispatchEvent(new CustomEvent('open-command-palette'))}
+            className="ml-1 px-2 py-1 rounded-md text-xs font-mono text-muted hover:text-primary hover:bg-elevated transition-all border border-border"
+            aria-label="Open command palette"
+          >
+            ⌘K
+          </button>
           <button
             onClick={toggleTheme}
             aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}

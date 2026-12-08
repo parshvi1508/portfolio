@@ -3,6 +3,7 @@
 import { useRef, useState } from 'react'
 import { motion, useInView, AnimatePresence } from 'framer-motion'
 import { EDUCATION } from '@/lib/data'
+import { TiltCard } from '@/components/ui/TiltCard'
 
 type EduEntry = typeof EDUCATION[number]
 
@@ -289,7 +290,9 @@ export function Education() {
             style={{ scrollSnapType: 'x mandatory', scrollbarWidth: 'none', msOverflowStyle: 'none' }}
           >
             {EDUCATION.map((edu, i) => (
-              <EduCard key={i} edu={edu} delay={i * 0.12} onOpen={setSelected} />
+              <TiltCard key={i}>
+                <EduCard edu={edu} delay={i * 0.12} onOpen={setSelected} />
+              </TiltCard>
             ))}
           </div>
         </div>

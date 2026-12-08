@@ -1,27 +1,23 @@
-import { Nav } from '@/components/nav/Nav'
-import { Hero } from '@/components/hero/Hero'
-import { Experience } from '@/components/experience/Experience'
-import { ProjectGrid } from '@/components/projects/ProjectGrid'
-import { Achievements } from '@/components/achievements/Achievements'
-import { Now } from '@/components/now/Now'
-import { Education } from '@/components/education/Education'
-import { Positions } from '@/components/positions/Positions'
-import { Contact } from '@/components/contact/Contact'
+import { NavEditorial } from '@/components/nav/NavEditorial'
+import { HeroCinematic } from '@/components/hero/HeroCinematic'
+import { AboutCinematic } from '@/components/about/AboutCinematic'
+import { ProjectsCinematic } from '@/components/projects/ProjectsCinematic'
+import { InsightsCinematic } from '@/components/insights/InsightsCinematic'
+import { ContactCinematic } from '@/components/contact/ContactCinematic'
+import { AgentMascot } from '@/components/agent/AgentMascot'
 
 export default function HomePage() {
   return (
     <>
-      <Nav />
+      <NavEditorial />
       <main>
-        <Hero />
-        <Experience />
-        <ProjectGrid />
-        <Achievements />
-        <Now />
-        <Education />
-        <Positions />
+        <HeroCinematic />
+        <AboutCinematic />
+        <ProjectsCinematic />
+        <InsightsCinematic />
       </main>
-      <Contact />
+      <ContactCinematic />
+      <AgentMascot />
     </>
   )
 }
