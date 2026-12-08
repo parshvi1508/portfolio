@@ -517,23 +517,26 @@ EXPERIENCE:
 4. NextHive (Freelance Frontend Developer, Mar 2025 - Apr 2025, Remote India)
    Built the frontend of InstaCaption using React, TailwindCSS, and Framer Motion.
 
-PROJECTS (6 total):
-1. XAI Forensics (Python, PyTorch, FastAPI, HuggingFace, LIME, Next.js, Docker)
-   3-panel forensic XAI system: LIME token attribution (300 perturbation samples), greedy counterfactual removal, dual-model divergence across DistilBERT-SST2 and Twitter-RoBERTa. Attention weights rejected as explanations per Jain and Wallace 2019. GitHub: github.com/parshvi1508/xai-forensics
+PROJECTS (7 total):
+1. Multi-Strategy Agent AGI-3 (Python, Qwen 3.8B, Bayesian Inference, Heuristic Search)
+   ARC Prize 2026 entry. Multi-strategy agent for 55 unfamiliar grid environments. Combines LLM reasoning (Qwen 3.8B), Bayesian inference, heuristic search, and metacognitive control. 30.83 RHAE, +626 rank improvement. GitHub: github.com/parshvi1508
 
-2. Pan-India Renewable Energy Forecasting (Python, TensorFlow, LSTM, scikit-learn, AWS S3)
-   Published as book chapter in AI-Driven Innovation for Industry 4.0 to Society 5.0 (CRC Press, 2026, DOI: 10.1201/9781042029907-45). 2.2% MAPE jointly forecasting energy consumption and generation across 40+ Indian states. Outperforms ARIMA (4.8%), linear regression (6.1%), exponential smoothing (5.3%). RMSE 0.15 GWh. 96,360+ hourly records. Sub-1s CPU inference. GitHub: github.com/parshvi1508/renewable-forecasting
+2. XAI Forensics (Python, PyTorch, FastAPI, HuggingFace, LIME, Next.js, Docker)
+   3-panel forensic XAI system: LIME token attribution (300 perturbation samples), greedy counterfactual removal, dual-model divergence across DistilBERT-SST2 and Twitter-RoBERTa. Attention weights rejected as explanations per Jain and Wallace 2019. GitHub: github.com/parshvi1508/XAI_Forensic, Demo: xai-forensic.vercel.app
 
-3. Lumen: Verifiable AI CRM (FastAPI, Next.js, PostgreSQL, Docker, LLM)
-   AI-native CRM for D2C brands. Two decoupled FastAPI services. Every AI output ships with the reasoning behind it. Plain-English-to-customer-segment builder with verifiable logic. Schema-validated LLM outputs, 17 test suites. Demo: lumencrm-frontend.vercel.app/dashboard
+3. Pan-India Renewable Energy Forecasting (Python, TensorFlow, LSTM, scikit-learn, AWS S3)
+   Published as book chapter in AI-Driven Innovation for Industry 4.0 to Society 5.0 (CRC Press, 2026, DOI: 10.1201/9781042029907-45). 2.2% MAPE jointly forecasting energy consumption and generation across 40+ Indian states. Outperforms ARIMA (4.8%), linear regression (6.1%), exponential smoothing (5.3%). RMSE 0.15 GWh. 96,360+ hourly records. Sub-1s CPU inference. GitHub: github.com/parshvi1508/Energy_Prediction
 
-4. Data Analyst Agent API (Python, FastAPI, Gemini 2.5, Docker, OpenRouter)
-   Supports 7 file formats, 3-stage Extract-Analyze-Format pipeline. Semaphore-based concurrency (max 3 parallel), sandboxed Docker execution with UUID isolation. 4-attempt exponential backoff with OpenRouter fallback. GitHub: github.com/parshvi1508
+4. ClaimRoute (Python, FastAPI, spaCy, Tesseract OCR, scikit-learn, Next.js)
+   Insurance routing with document parsing and spatial ML. Demo: claimroute.parshvi.tech/showcase
 
-5. E-Learning Intelligent System (Python, scikit-learn, Isolation Forest, Random Forest, Dempster-Shafer)
+5. Data Analyst Agent API (Python, FastAPI, Gemini 2.5, Docker, OpenRouter)
+   Supports 7 file formats, 3-stage Extract-Analyze-Format pipeline. Semaphore-based concurrency (max 3 parallel), sandboxed Docker execution with UUID isolation. 4-attempt exponential backoff with OpenRouter fallback. GitHub: github.com/parshvi1508/TDS0002
+
+6. E-Learning Intelligent System (Python, scikit-learn, Isolation Forest, Random Forest, Dempster-Shafer)
    Anomaly detection (Isolation Forest and Dempster-Shafer Theory), dropout prediction (Random Forest), and hybrid recommendation engine (content-based + collaborative + rule-based). GitHub: github.com/parshvi1508/Anomalies_ML
 
-6. Syncora: Collaborative Study Rooms (Next.js, WebSockets, PostgreSQL, TypeScript)
+7. Syncora: Collaborative Study Rooms (Next.js, WebSockets, PostgreSQL, TypeScript)
    Realtime collaborative study rooms with server-authoritative session tracking and presence awareness. Demo: studyroom-syncora.vercel.app
 
 ACHIEVEMENTS:
@@ -548,7 +551,13 @@ POSITIONS OF RESPONSIBILITY:
 - Event Coordinator, ABES ACM-W (January 2024 - April 2025): Hour of Code sessions for 250+ school girls on cyberfeminism and digital confidence.
 
 CERTIFICATIONS:
-Introduction to Machine Learning, AI for Impact, GenAI Application Trends and Best Practices, ACM India Region 2 Summit, Switch Case Competition
+Microsoft Fabric Data Engineer Associate, Amazon ML Summer School 2026, Introduction to Machine Learning, AI for Impact, GenAI Application Trends and Best Practices, ACM India Region 2 Summit, Switch Case Competition
+
+INSIGHTS (Research & Writing section):
+1. Forecasting Renewable Energy and Energy Demand in India Using AI — Taylor & Francis book chapter, 2026. LSTM model, 28 states, 2.2% MAPE.
+2. Flip Rate Lies When the Model Saturates — Confidence-stratified XAI evaluation methodology. 89.3% directional correctness.
+3. When RAG Starts Getting Things Wrong — NLI-based claim verification for RAG outputs. 158 claim-context inference calls.
+4. I Audited LIME on 30 Inputs and Found It Fails on the Easiest Ones — LIME stability audit. Mean Jaccard 0.81.
 
 SKILLS:
 Languages: Python, SQL

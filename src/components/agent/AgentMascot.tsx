@@ -22,13 +22,10 @@ const STATE_ANIM: Record<MascotState, { rotate?: number; scale?: number; y?: num
 }
 
 const SECTION_MESSAGES: Record<string, string> = {
-  hero: 'Welcome! Try the XAI demo above',
-  experience: 'This is where the real work lives',
-  projects: 'Each project solves a different ML problem',
-  achievements: 'The wins that actually mattered',
-  now: "What I'm working on right now",
-  education: 'Two degrees, one obsession',
-  positions: 'Leading, not just coding',
+  hero: 'Welcome to the portfolio!',
+  about: 'Two degrees, one obsession',
+  work: 'Each project solves a different ML problem',
+  insights: 'Published research and deep-dives',
   contact: "Let's connect!",
 }
 
@@ -170,15 +167,11 @@ export function AgentMascot() {
 
   useEffect(() => {
     const SECTION_MAP: Record<string, MascotState> = {
-      work: 'code',
-      projects: 'code',
-      contact: 'wave',
-      now: 'think',
-      achievements: 'celebrate',
-      positions: 'default',
-      education: 'think',
-      experience: 'code',
       hero: 'wave',
+      about: 'think',
+      work: 'code',
+      insights: 'think',
+      contact: 'wave',
     }
 
     const observers: IntersectionObserver[] = []
@@ -298,7 +291,9 @@ export function AgentMascot() {
         body: JSON.stringify({ messages: updated }),
       })
       const data = await res.json()
-      if (data.reply) {
+      if (data.error === 'Chat not configured') {
+        setMessages((prev) => [...prev, { role: 'assistant', content: 'Chat is offline right now. Browse the portfolio using the nav above!' }])
+      } else if (data.reply) {
         setMessages((prev) => [...prev, { role: 'assistant', content: data.reply }])
         if (data.action) {
           executeAction(data.action)
@@ -310,7 +305,7 @@ export function AgentMascot() {
         setMessages((prev) => [...prev, { role: 'assistant', content: 'Something went wrong. Try again.' }])
       }
     } catch {
-      setMessages((prev) => [...prev, { role: 'assistant', content: 'Could not reach the server.' }])
+      setMessages((prev) => [...prev, { role: 'assistant', content: 'Chat is offline. Browse the portfolio using the nav above!' }])
     } finally {
       setLoading(false)
     }
@@ -330,7 +325,7 @@ export function AgentMascot() {
   const mochiScale = cursorSide === 'near' ? 1.1 : 1
 
   return (
-    <div className="fixed bottom-6 right-4 sm:right-6 z-50 flex flex-col items-end gap-3">
+    <div style={{ position: 'fixed', bottom: '1.5rem', right: '1.5rem', zIndex: 9999, display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '0.75rem' }}>
       <AnimatePresence>
         {chatOpen && (
           <motion.div

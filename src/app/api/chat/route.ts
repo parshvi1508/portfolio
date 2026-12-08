@@ -16,8 +16,8 @@ NAVIGATION CAPABILITY:
 When the user asks to see, show, or navigate to a section of the portfolio, include a JSON action block at the END of your message in this exact format:
 [NAV:sectionId]
 
-Valid section IDs: hero, experience, projects, achievements, now, education, positions, contact
-Also support: "resume" (opens PDF), "xai" or "xai-forensics" (scrolls to projects)
+Valid section IDs: hero, about, work, insights, contact
+Also support: "resume" (opens PDF), "xai" or "xai-forensics" (scrolls to work), "projects" (same as work)
 
 Examples:
 - "show me your projects" → "Here are my projects! Each one tackles a different ML challenge." then [NAV:projects]
