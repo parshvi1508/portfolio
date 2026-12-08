@@ -5,30 +5,20 @@ import { motion, AnimatePresence } from 'framer-motion'
 import Image from 'next/image'
 import { MASCOT_MESSAGES } from '@/lib/data'
 
-type MochiState = 'default' | 'wave' | 'think' | 'code' | 'salute' | 'celebrate' | 'sleep' | 'dizzy' | 'curious'
+type MascotState = 'default' | 'wave' | 'think' | 'code' | 'salute' | 'celebrate' | 'sleep' | 'dizzy' | 'curious'
 
-const MOCHI_IMAGES: Record<MochiState, string> = {
-  default: '/mochi_default.png',
-  wave: '/mochi_wave.png',
-  think: '/mochi_think.png',
-  code: '/mochi_code.png',
-  salute: '/mochi_salute.png',
-  celebrate: '/mochi_party.png',
-  sleep: '/mochi_sleep.png',
-  dizzy: '/mochi_think.png',
-  curious: '/mochi_default.png',
-}
+const MASCOT_IMAGE = '/mascot.png'
 
-const ANIM_CLASS: Record<MochiState, string> = {
-  default: '',
-  wave: '',
-  think: '',
-  code: '',
-  salute: '',
-  celebrate: '',
-  sleep: 'opacity-50',
-  dizzy: '',
-  curious: '',
+const STATE_ANIM: Record<MascotState, { rotate?: number; scale?: number; y?: number; opacity?: number }> = {
+  default: {},
+  wave: { rotate: -8 },
+  think: { rotate: 5, y: -2 },
+  code: { scale: 1.05 },
+  salute: { rotate: -3, y: -4 },
+  celebrate: { scale: 1.1, y: -6 },
+  sleep: { opacity: 0.5, y: 4 },
+  dizzy: { rotate: 12, scale: 0.95 },
+  curious: { rotate: -5, scale: 1.05 },
 }
 
 const SECTION_MESSAGES: Record<string, string> = {
@@ -70,13 +60,13 @@ function scrollToSection(sectionId: string) {
 }
 
 export function AgentMascot() {
-  const [mochiState, setMochiState] = useState<MochiState>('default')
-  const [sectionState, setSectionState] = useState<MochiState>('default')
+  const [mochiState, setMochiState] = useState<MascotState>('default')
+  const [sectionState, setSectionState] = useState<MascotState>('default')
   const [chatOpen, setChatOpen] = useState(false)
   const [messages, setMessages] = useState<Message[]>([
     {
       role: 'assistant',
-      content: 'Hi! I\'m Mochi, Parshvi\'s portfolio guide. Ask me anything, or say "show me projects" and I\'ll take you there!',
+      content: 'Hi! I\'m Parshvi\'s portfolio assistant. Ask me anything, or say "show me projects" and I\'ll take you there!',
     },
   ])
   const [input, setInput] = useState('')
@@ -179,7 +169,7 @@ export function AgentMascot() {
   }, [])
 
   useEffect(() => {
-    const SECTION_MAP: Record<string, MochiState> = {
+    const SECTION_MAP: Record<string, MascotState> = {
       work: 'code',
       projects: 'code',
       contact: 'wave',
@@ -348,14 +338,14 @@ export function AgentMascot() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
             transition={{ duration: 0.2, ease: 'easeOut' }}
-            className="w-[calc(100vw-2rem)] sm:w-[340px] max-h-[480px] flex flex-col rounded-2xl border border-border bg-elevated shadow-[0_8px_48px_rgba(0,0,0,0.5)] overflow-hidden"
+            className="mascot-dialog w-[calc(100vw-2rem)] sm:w-[360px] max-h-[480px] flex flex-col rounded-2xl overflow-hidden"
             role="dialog"
-            aria-label="Chat with Mochi"
+            aria-label="Chat with mascot"
           >
-            <div className="flex items-center justify-between px-4 py-3 border-b border-border bg-sunken shrink-0">
+            <div className="mascot-dialog-header flex items-center justify-between px-4 py-3 shrink-0">
               <div className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-success animate-pulse" aria-hidden />
-                <span className="font-mono text-xs text-primary font-medium">Mochi &mdash; Portfolio Guide</span>
+                <span className="w-2 h-2 rounded-full bg-[var(--accent)] animate-pulse" aria-hidden />
+                <span className="font-mono text-xs tracking-[0.08em] uppercase" style={{ color: 'var(--text-primary)' }}>Mascot &mdash; Portfolio Guide</span>
               </div>
               <button
                 onClick={handleToggleChat}
@@ -399,7 +389,7 @@ export function AgentMascot() {
               <div ref={messagesEndRef} />
             </div>
 
-            <div className="flex gap-2 p-3 border-t border-border bg-sunken shrink-0">
+            <div className="mascot-dialog-input flex gap-2 p-3 shrink-0">
               <input
                 ref={inputRef}
                 value={input}
@@ -407,13 +397,13 @@ export function AgentMascot() {
                 onKeyDown={handleKeyDown}
                 placeholder={'Ask anything or "show me projects"'}
                 maxLength={500}
-                className="flex-1 bg-elevated border border-border rounded-lg px-3 py-2 text-sm text-primary placeholder:text-muted focus:outline-none focus:border-accent/60 transition-colors font-sans"
+                className="mascot-input flex-1 rounded-lg px-3 py-2 text-sm font-sans"
                 aria-label="Chat input"
               />
               <button
                 onClick={handleSend}
                 disabled={!input.trim() || loading}
-                className="shrink-0 bg-accent text-[#060b24] rounded-lg px-3 py-2 text-sm font-medium hover:bg-accent2 disabled:opacity-40 disabled:pointer-events-none transition-all"
+                className="mascot-send shrink-0 rounded-lg px-3 py-2 text-sm font-medium disabled:opacity-40 disabled:pointer-events-none transition-all"
                 aria-label="Send message"
               >
                 <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
@@ -449,7 +439,7 @@ export function AgentMascot() {
         <button
           onClick={handleToggleChat}
           className="relative focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg rounded-full"
-          aria-label={chatOpen ? 'Close Mochi' : 'Chat with Mochi'}
+          aria-label={chatOpen ? 'Close chat' : 'Chat with mascot'}
           onMouseEnter={() => {
             if (mochiState !== 'celebrate' && mochiState !== 'sleep') {
               setMochiState('wave')
@@ -471,17 +461,20 @@ export function AgentMascot() {
               transform: `${mochiFlip} scale(${mochiScale})`,
             }}
             transition={{ type: 'spring', stiffness: 300, damping: 20 }}
-            className={`transition-all duration-300 ${ANIM_CLASS[mochiState]}`}
+            className="transition-all duration-300"
           >
             <motion.div
-              key={mochiState}
-              initial={{ scale: 0.9, opacity: 0.6 }}
-              animate={{ scale: 1, opacity: 1 }}
-              transition={{ duration: 0.3, ease: 'easeOut' }}
+              animate={{
+                rotate: STATE_ANIM[mochiState].rotate ?? 0,
+                scale: STATE_ANIM[mochiState].scale ?? 1,
+                y: STATE_ANIM[mochiState].y ?? 0,
+                opacity: STATE_ANIM[mochiState].opacity ?? 1,
+              }}
+              transition={{ type: 'spring', stiffness: 400, damping: 15 }}
             >
               <Image
-                src={MOCHI_IMAGES[mochiState]}
-                alt="Mochi — portfolio guide"
+                src={MASCOT_IMAGE}
+                alt="Portfolio mascot"
                 width={72}
                 height={72}
                 className="select-none drop-shadow-lg"

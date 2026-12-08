@@ -4,6 +4,7 @@ import { AboutCinematic } from '@/components/about/AboutCinematic'
 import { ProjectsCinematic } from '@/components/projects/ProjectsCinematic'
 import { InsightsCinematic } from '@/components/insights/InsightsCinematic'
 import { ContactCinematic } from '@/components/contact/ContactCinematic'
+import { AgentMascot } from '@/components/agent/AgentMascot'
 
 export default function HomePage() {
   return (
@@ -16,6 +17,7 @@ export default function HomePage() {
         <InsightsCinematic />
       </main>
       <ContactCinematic />
+      <AgentMascot />
     </>
   )
 }
