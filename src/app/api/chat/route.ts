@@ -2,12 +2,8 @@ import Groq from 'groq-sdk'
 import { NextRequest, NextResponse } from 'next/server'
 import { CHATBOT_SYSTEM_PROMPT } from '@/lib/data'
 
-let _groq: Groq | null = null
 function getGroq() {
-  if (!_groq && process.env.GROQ_API_KEY) {
-    _groq = new Groq({ apiKey: process.env.GROQ_API_KEY })
-  }
-  return _groq
+  return new Groq({ apiKey: process.env.GROQ_API_KEY! })
 }
 
 const NAV_SYSTEM_ADDENDUM = `
@@ -49,7 +45,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: 'Message too long or empty' }, { status: 422 })
   }
 
-  const MODELS = ['llama-3.3-70b-versatile', 'llama-3.1-8b-instant'] as const
+  const MODELS = ['openai/gpt-oss-120b', 'qwen/qwen3.8-27b'] as const
 
   for (const model of MODELS) {
     try {
