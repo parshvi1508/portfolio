@@ -63,7 +63,7 @@ export function AgentMascot() {
   const [messages, setMessages] = useState<Message[]>([
     {
       role: 'assistant',
-      content: 'Hi! I\'m Parshvi\'s portfolio assistant. Ask me anything, or say "show me projects" and I\'ll take you there!',
+      content: 'Hey! I\'m Parshvi\'s portfolio buddy. Ask me about her work, or say "show me projects" and I\'ll take you there!',
     },
   ])
   const [input, setInput] = useState('')
