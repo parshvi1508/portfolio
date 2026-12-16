@@ -49,28 +49,34 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: 'Message too long or empty' }, { status: 422 })
   }
 
-  try {
-    const completion = await getGroq()!.chat.completions.create({
-      model: 'llama-3.3-70b-versatile',
-      messages: [
-        { role: 'system', content: CHATBOT_SYSTEM_PROMPT + NAV_SYSTEM_ADDENDUM },
-        ...messages.slice(-6),
-      ],
-      max_tokens: 300,
-      temperature: 0.6,
-    })
+  const MODELS = ['llama-3.3-70b-versatile', 'llama-3.1-8b-instant'] as const
 
-    const text = completion.choices[0]?.message?.content ?? ''
+  for (const model of MODELS) {
+    try {
+      const completion = await getGroq()!.chat.completions.create({
+        model,
+        messages: [
+          { role: 'system', content: CHATBOT_SYSTEM_PROMPT + NAV_SYSTEM_ADDENDUM },
+          ...messages.slice(-6),
+        ],
+        max_tokens: 300,
+        temperature: 0.6,
+      })
 
-    const navMatch = text.match(/\[NAV:(\w[\w-]*)\]/)
-    const reply = text.replace(/\[NAV:\w[\w-]*\]/g, '').trim()
-    const action = navMatch
-      ? { type: 'navigate' as const, target: navMatch[1] }
-      : undefined
+      const text = completion.choices[0]?.message?.content ?? ''
 
-    return NextResponse.json({ reply, action })
-  } catch (err) {
-    console.error('Chat API error:', err)
-    return NextResponse.json({ error: 'Failed to get response' }, { status: 500 })
+      const navMatch = text.match(/\[NAV:(\w[\w-]*)\]/)
+      const reply = text.replace(/\[NAV:\w[\w-]*\]/g, '').trim()
+      const action = navMatch
+        ? { type: 'navigate' as const, target: navMatch[1] }
+        : undefined
+
+      return NextResponse.json({ reply, action })
+    } catch (err) {
+      console.error(`Chat API error (${model}):`, err)
+      continue
+    }
   }
+
+  return NextResponse.json({ error: 'Failed to get response' }, { status: 500 })
 }
